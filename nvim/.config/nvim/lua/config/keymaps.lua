@@ -60,3 +60,35 @@ vim.keymap.set({ "n", "v" }, "-", "<C-x>", { desc = "Decrement number" })
 
 -- Handle Option+Backspace (sent by Karabiner Option+Ctrl+O) in Insert and Command modes
 vim.keymap.set({ "i", "c" }, "<M-BS>", "<C-w>", { desc = "Delete word backwards" })
+
+-- Smart cc: inherit surrounding indentation on blank lines without flashing
+keymap("n", "cc", function()
+	if not vim.api.nvim_get_current_line():match("^%s*$") then
+		vim.api.nvim_feedkeys("cc", "n", false)
+		return
+	end
+
+	local row = vim.api.nvim_win_get_cursor(0)[1]
+	local indent = -1
+	if vim.bo.indentexpr ~= "" then
+		vim.v.lnum = row
+		local ok, res = pcall(vim.fn.eval, vim.bo.indentexpr)
+		if ok and type(res) == "number" then
+			indent = res
+		end
+	elseif vim.bo.cindent then
+		indent = vim.fn.cindent(row)
+	end
+	if indent < 0 then
+		local prev = vim.fn.prevnonblank(row - 1)
+		indent = prev > 0 and vim.fn.indent(prev) or 0
+	end
+
+	local pad = ""
+	if indent > 0 then
+		pad = vim.bo.expandtab and string.rep(" ", indent)
+			or (string.rep("\t", math.floor(indent / vim.bo.tabstop)) .. string.rep(" ", indent % vim.bo.tabstop))
+	end
+	vim.api.nvim_set_current_line(pad)
+	vim.cmd("startinsert!")
+end, { desc = "Smart cc inheriting indent on blank lines" })
