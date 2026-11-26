@@ -8,7 +8,10 @@ vim.g.mapleader = " "
 keymap("n", "<leader>nh", ":nohlsearch<CR>", { desc = "Clear search highlights", noremap = true, silent = true })
 
 -- Toggle text wrapping
-keymap("n", "tw", "<cmd>set wrap!<CR>", { desc = "Toggle Text Wrapping" })
+keymap("n", "<leader>tw", function()
+	vim.wo.wrap = not vim.wo.wrap
+	vim.notify("Text wrap: " .. (vim.wo.wrap and "ON" or "OFF"), vim.log.levels.INFO)
+end, { desc = "Toggle Text Wrapping" })
 
 -- delete single character without copying into register
 keymap("n", "x", '"_x')
