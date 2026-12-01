@@ -12,13 +12,14 @@ return {
 			require("mason-null-ls").setup({
 				automatic_installation = false,
 				ensure_installed = {
-					"ruff", -- Python
-					"shfmt", -- Bash
-					"stylua", -- Lua
-					"google-java-format", -- Java
+					"ruff", -- Python linter & formatter
+					"shfmt", -- Bash formatter
+					"shellcheck", -- Bash linter
+					"stylua", -- Lua formatter
+					"google-java-format", -- Java formatter
 					"checkstyle", -- Java linter
-					"prettier", -- Markdown, HTML, YAML
-					"sql-formatter", -- SQL
+					"prettier", -- Markdown, HTML, YAML formatter
+					"sql-formatter", -- SQL formatter
 				},
 				handlers = {
 					-- Prevent Prettier from fighting Biome over JSON:
