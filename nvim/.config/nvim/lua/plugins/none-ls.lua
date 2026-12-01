@@ -20,7 +20,7 @@ return {
 					"checkstyle", -- Java linter
 					"prettier", -- Markdown, HTML, YAML formatter
 					"sql-formatter", -- SQL formatter
-					"djlint", -- HTML/Jinja
+					"djlint", -- HTML/Jinja linter & formatter
 				},
 				handlers = {
 					-- Prevent Prettier from fighting Biome over JSON and djlint for html:
