@@ -3,7 +3,12 @@
 CACHE_FILE="/tmp/tmux_package_update_count"
 CACHE_TIME=3600 # update every hour
 
-if [ -f "$CACHE_FILE" ] && [ $(($(date +%s) - $(stat -c %Y "$CACHE_FILE"))) -lt $CACHE_TIME ]; then
+# Modification time in seconds: GNU stat (Linux) uses -c %Y, BSD stat (macOS) uses -f %m
+mtime() {
+  stat -c %Y "$1" 2>/dev/null || stat -f %m "$1"
+}
+
+if [ -f "$CACHE_FILE" ] && [ $(($(date +%s) - $(mtime "$CACHE_FILE"))) -lt $CACHE_TIME ]; then
   UPDATES=$(cat "$CACHE_FILE")
 else
   if uname | grep -q Darwin; then
