@@ -20,12 +20,13 @@ return {
 					"checkstyle", -- Java linter
 					"prettier", -- Markdown, HTML, YAML formatter
 					"sql-formatter", -- SQL formatter
+					"djlint", -- HTML/Jinja
 				},
 				handlers = {
-					-- Prevent Prettier from fighting Biome over JSON:
+					-- Prevent Prettier from fighting Biome over JSON and djlint for html:
 					prettier = function()
 						null_ls.register(null_ls.builtins.formatting.prettier.with({
-							filetypes = { "markdown", "html", "css", "yaml" },
+							filetypes = { "markdown", "css", "yaml" },
 						}))
 					end,
 
