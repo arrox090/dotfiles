@@ -11,7 +11,7 @@ export PAGER="nvimpager"
 export MANPAGER="$PAGER"
 
 # For manual builds / custom scripts mostly
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$HOME/.tmuxifier/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$HOME/.tmuxifier/bin:$PATH:$HOME/.local/share/nvim/mason/bin"
 
 # ==========================================
 # macOS SPECIFIC (Darwin)
@@ -22,7 +22,7 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
   export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
 
   # Autostart LocalSend inside isolated tmux socket
-  tmux -L services has-session -t localsend 2>/dev/null || \
+  tmux -L services has-session -t localsend 2>/dev/null ||
     tmux -L services new-session -d -s localsend "localsend-cli --port 53318"
 
 # ==========================================
