@@ -67,7 +67,7 @@ compdef _tmuxifier_compat tmuxifier
 alias vz='nvim ~/.zshrc'
 alias sz='source ~/.zshrc && echo ~/.zshrc sourced'
 
-alias svim='sudo -E nvim'
+alias svim='sudo -e'
 
 if [[ "$os" == "Darwin" ]]; then
   alias wattage="ioreg -r -n AppleSmartBattery | awk '/\"Amperage\" =/{a=\$3} /\"Voltage\" =/{v=\$3} END {print (a*v)/1000000 \" W\"}'"
