@@ -8,7 +8,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 			bufnr = args.buf,
 			filter = function(client)
 				-- Ignore lua_ls so stylua handles Lua files exclusively
-				return client.name ~= "lua_ls"
+				return client.name ~= "lua_ls" and client.name ~= "bashls"
 			end,
 		})
 	end,

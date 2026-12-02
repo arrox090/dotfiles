@@ -64,7 +64,7 @@ return {
 			vim.keymap.set("n", "<leader>nf", function()
 				vim.lsp.buf.format({
 					filter = function(client)
-						return client.name ~= "lua_ls"
+						return client.name ~= "lua_ls" and client.name ~= "bashls"
 					end,
 				})
 			end, { desc = "Format current buffer" })
